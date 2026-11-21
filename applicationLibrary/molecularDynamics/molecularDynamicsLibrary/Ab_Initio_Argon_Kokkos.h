@@ -45,6 +45,7 @@ namespace mdLib
 
         void AoSFunctor(Particle_T &i, Particle_T &j, bool newton3) final
         {
+            //TODO fix calculation mistakes
             using namespace autopas::utils::ArrayMath::literals;
             if (i.isDummy() or j.isDummy()) {
                 return;
@@ -202,39 +203,39 @@ namespace mdLib
     private:
         FloatPrecision _cutoffSquared;
 
-        static constexpr FloatPrecision A = 46133014.6;
-        static constexpr FloatPrecision b = 40.2517211;
-        static constexpr FloatPrecision a1 = - 29.8337630;
-        static constexpr FloatPrecision a2 = - 9.71208881;
-        static constexpr FloatPrecision a_1 = 0.0275206827;
-        static constexpr FloatPrecision a_2 = - 0.0101489050;
+        static constexpr FloatPrecision A = 46133014.6f;
+        static constexpr FloatPrecision b = 40.2517211f;
+        static constexpr FloatPrecision a1 = - 29.8337630f;
+        static constexpr FloatPrecision a2 = - 9.71208881f;
+        static constexpr FloatPrecision a_1 = 0.0275206827f;
+        static constexpr FloatPrecision a_2 = - 0.0101489050f;
         //C_6 - C_16
         static constexpr Kokkos::Array<FloatPrecision, 6> C_2n = {
-            0.442812017,
-            0.0326707684,
-            0.00245656537,
-            0.000188246247,
-            0.0000147012192,
-            0.00000117006343
+            0.442812017f,
+            0.0326707684f,
+            0.00245656537f,
+            0.000188246247f,
+            0.0000147012192f,
+            0.00000117006343f
         };
         static constexpr Kokkos::Array<FloatPrecision, 17> Fak = {
-            1., //0!
-            1., //1!
-            2., //2!
-            6., //3!
-            24., //4!
-            120., //5!
-            720., //6!
-            5040., //7!
-            40320., //8!
-            362880., //9!
-            3628800., //10!
-            39916800., //11!
-            479001600., //12!
-            6227020800., //13!
-            87178291200., //14!
-            1307674368000., //15!
-            20922789888000., //16!
+            1.f, //0!
+            1.f, //1!
+            2.f, //2!
+            6.f, //3!
+            24.f, //4!
+            120.f, //5!
+            720.f, //6!
+            5040.f, //7!
+            40320.f, //8!
+            362880.f, //9!
+            3628800.f, //10!
+            39916800.f, //11!
+            479001600.f, //12!
+            6227020800.f, //13!
+            87178291200.f, //14!
+            1307674368000.f, //15!
+            20922789888000.f, //16!
         };
 
 
@@ -245,14 +246,14 @@ namespace mdLib
             const FloatPrecision r = Kokkos::sqrt(dr2);
             const FloatPrecision br = b * r;
             const FloatPrecision e_br = Kokkos::exp(-br);
-            const FloatPrecision inv_dr = 1. / r;
-            const FloatPrecision inv_dr2 = 1. / dr2;
+            const FloatPrecision inv_dr = 1.f / r;
+            const FloatPrecision inv_dr2 = 1.f / dr2;
 
-            FloatPrecision outerSum = 0.;
+            FloatPrecision outerSum = 0.f;
 
-            FloatPrecision innerSum = 0.;
-            FloatPrecision brbrpow2ndivfak2n = 0.;
-            FloatPrecision n2 = 6.;
+            FloatPrecision innerSum = 0.f;
+            FloatPrecision brbrpow2ndivfak2n = 0.f;
+            FloatPrecision n2 = 6.f;
             brbrpow2ndivfak2n = br * (Kokkos::pow(br, n2)/Fak[(n2)]);
             for (int k = 0 ; k <= 6 ; k++)
             {
@@ -276,7 +277,7 @@ namespace mdLib
             fac =  - (innerSum + outerSum);
             if constexpr (calculateGlobals)
             {
-                innerSum = 0.;
+                innerSum = 0.f;
                 for (int k = 0 ; k <= 6 ; k++)
                 {
                     innerSum +=  (Kokkos::pow(br, k)/Fak[k]);
