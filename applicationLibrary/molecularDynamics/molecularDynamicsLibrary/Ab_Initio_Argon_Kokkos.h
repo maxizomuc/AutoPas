@@ -251,13 +251,15 @@ namespace mdLib
 
             FloatPrecision outerSum = 0.f;
 
-            FloatPrecision innerSum = 0.f;
+            FloatPrecision innerSum = 1.f;
             FloatPrecision brbrpow2ndivfak2n = 0.f;
             FloatPrecision n2 = 6.f;
             brbrpow2ndivfak2n = br * (Kokkos::pow(br, n2)/Fak[(n2)]);
-            for (int k = 0 ; k <= 6 ; k++)
+            FloatPrecision brkdivkfak = 1.f;
+            for (int k = 1 ; k <= 6 ; k++)
             {
-                innerSum +=  (Kokkos::pow(br, k)/Fak[k]);
+                brkdivkfak *= br / k;
+                innerSum +=  brkdivkfak;
             }
             outerSum += ((C_2n[0])/(Kokkos::pow(r, ((n2) + 2)))) * (n2 - (e_br * ((n2 * innerSum) + brbrpow2ndivfak2n)));
             for (int n = 4; n <= 8; n++)
@@ -266,7 +268,8 @@ namespace mdLib
                 brbrpow2ndivfak2n = br * (Kokkos::pow(br, n2)/Fak[(n2)]);
                 for (int k = ((2 * (n - 1)) + 1) ; k <= 2 * n ; k++)
                 {
-                    innerSum +=  (Kokkos::pow(br, k)/Fak[k]);
+                    brkdivkfak *= br / k;
+                    innerSum +=  brkdivkfak;
                 }
                 outerSum += ((C_2n[n-3])/(Kokkos::pow(r, ((n2) + 2)))) * (n2 - (e_br * ((n2 * innerSum) + brbrpow2ndivfak2n)));
             }
