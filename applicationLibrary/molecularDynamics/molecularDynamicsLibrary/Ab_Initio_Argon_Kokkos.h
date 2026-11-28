@@ -253,13 +253,22 @@ namespace mdLib
             FloatPrecision n2 = 6.f;
             FloatPrecision brkdivkfak = 1.f;
             FloatPrecision r2nplus2 = r * r * r * r * r * r * r * r;
+
+            FloatPrecision test = 0.f;
             const FloatPrecision e_br = Kokkos::exp(-br);
             for (int k = 1 ; k <= 6 ; k++)
             {
                 brkdivkfak *= br / k;
                 innerSum +=  brkdivkfak;
             }
-            outerSum += ((C_2n[0])/r2nplus2) * (n2 - (e_br * ((n2 * innerSum) + (brbrpow2nplus1 /Fak[(n2)] ))));
+            test = brbrpow2nplus1 /Fak[(n2)];
+            test += n2 * innerSum;
+            test *= e_br;
+            test = n2 - test;
+            test *= (C_2n[0]) /r2nplus2;
+
+            outerSum += test;
+
             for (int n = 4; n <= 8; n++)
             {
                 r2nplus2 *= r * r;
@@ -270,7 +279,13 @@ namespace mdLib
                     brkdivkfak *= br / k;
                     innerSum +=  brkdivkfak;
                 }
-                outerSum += ((C_2n[n-3])/r2nplus2) * (n2 - (e_br * ((n2 * innerSum) + (brbrpow2nplus1 / Fak[(n2)]))));
+                test = brbrpow2nplus1 /Fak[(n2)];
+                test += n2 * innerSum;
+                test *= e_br;
+                test = n2 - test;
+                test *= (C_2n[(n - 3)]) /r2nplus2;
+
+                outerSum += test;
             }
 
             //reusing inner sum for final calculations with A*exp()
