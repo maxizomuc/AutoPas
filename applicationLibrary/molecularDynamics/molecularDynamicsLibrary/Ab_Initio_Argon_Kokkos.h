@@ -243,19 +243,19 @@ namespace mdLib
         KOKKOS_INLINE_FUNCTION
         void ab_in_arg_pair(FloatPrecision dr2, FloatPrecision &fac, FloatPrecision &uPot)
         {
-            const FloatPrecision r = Kokkos::sqrt(dr2);
-            const FloatPrecision inv_dr2 = 1.f / dr2;
+            FloatPrecision r = Kokkos::sqrt(dr2);
+            FloatPrecision inv_dr2 = 1.f / dr2;
             FloatPrecision outerSum = 0.f;
-            const FloatPrecision br = b * r;
+            FloatPrecision br = b * r;
             FloatPrecision innerSum = 1.f;
             FloatPrecision brbrpow2nplus1 = br * (br * br * br * br * br * br);
-            const FloatPrecision inv_dr = 1.f / r;
+            FloatPrecision inv_dr = 1.f / r;
             FloatPrecision n2 = 6.f;
             FloatPrecision brkdivkfak = 1.f;
             FloatPrecision r2nplus2 = r * r * r * r * r * r * r * r;
 
             FloatPrecision test = 0.f;
-            const FloatPrecision e_br = Kokkos::exp(-br);
+            FloatPrecision e_br = Kokkos::exp(-br);
             for (int k = 1 ; k <= 6 ; k++)
             {
                 brkdivkfak *= br / k;
