@@ -244,12 +244,12 @@ namespace mdLib
         void ab_in_arg_pair(FloatPrecision dr2, FloatPrecision &fac, FloatPrecision &uPot)
         {
             const FloatPrecision r = Kokkos::sqrt(dr2);
-            const FloatPrecision inv_dr2 = 1.f / dr2;
+            const FloatPrecision inv_dr = 1.f / r;
+            const FloatPrecision inv_dr2 = inv_dr * inv_dr;
             FloatPrecision outerSum = 0.f;
             const FloatPrecision br = b * r;
             FloatPrecision innerSum = 1.f;
             FloatPrecision brbrpow2nplus1 = br * (br * br * br * br * br * br);
-            const FloatPrecision inv_dr = 1.f / r;
             FloatPrecision n2 = 6.f;
             FloatPrecision brkdivkfak = 1.f;
             FloatPrecision r2nplus2 = r * r * r * r * r * r * r * r;
