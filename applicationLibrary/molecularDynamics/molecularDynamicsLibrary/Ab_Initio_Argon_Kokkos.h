@@ -219,23 +219,23 @@ namespace mdLib
             0.00000117006343f
         };
         static constexpr Kokkos::Array<FloatPrecision, 17> Fak = {
-            1.f, //0!
-            1.f, //1!
-            2.f, //2!
-            6.f, //3!
-            24.f, //4!
-            120.f, //5!
-            720.f, //6!
-            5040.f, //7!
-            40320.f, //8!
-            362880.f, //9!
-            3628800.f, //10!
-            39916800.f, //11!
-            479001600.f, //12!
-            6227020800.f, //13!
-            87178291200.f, //14!
-            1307674368000.f, //15!
-            20922789888000.f, //16!
+            1/1.f, //0!
+            1/1.f, //1!
+            1/2.f, //2!
+            1/6.f, //3!
+            1/24.f, //4!
+            1/120.f, //5!
+            1/720.f, //6!
+            1/5040.f, //7!
+            1/40320.f, //8!
+            1/362880.f, //9!
+            1/3628800.f, //10!
+            1/39916800.f, //11!
+            1/479001600.f, //12!
+            1/6227020800.f, //13!
+            1/87178291200.f, //14!
+            1/1307674368000.f, //15!
+            1/20922789888000.f, //16!
         };
 
 
@@ -261,7 +261,7 @@ namespace mdLib
                 brkdivkfak *= br / k;
                 innerSum +=  brkdivkfak;
             }
-            test = brbrpow2nplus1 /Fak[(n2)];
+            test = brbrpow2nplus1 * Fak[(n2)];
             test += n2 * innerSum;
             test *= e_br;
             test = n2 - test;
@@ -279,7 +279,7 @@ namespace mdLib
                     brkdivkfak *= br / k;
                     innerSum +=  brkdivkfak;
                 }
-                test = brbrpow2nplus1 /Fak[(n2)];
+                test = brbrpow2nplus1 * Fak[(n2)];
                 test += n2 * innerSum;
                 test *= e_br;
                 test = n2 - test;
