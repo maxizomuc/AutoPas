@@ -139,12 +139,12 @@ namespace mdLib
                 const FloatPrecision drY = y1 - y2;
                 const FloatPrecision drZ = z1 - z2;
 
-                const FloatPrecision dr2 = drX * drX + drY * drY + drZ * drZ;
+                const FloatPrecision r = Kokkos::hypot(drX, drY, drZ);
 
-                if (dr2 <= cutoffSquared && dr2 > 0.) {
+                if ((r * r) <= cutoffSquared && r > 0.) {
                     FloatPrecision fac = 0.;
                     FloatPrecision uPot = 0.;
-                    ab_in_arg_pair(dr2, fac, uPot);
+                    ab_in_arg_pair(r, fac, uPot);
 
                     fxAcc += fac * drX;
                     fyAcc += fac * drY;
@@ -241,15 +241,15 @@ namespace mdLib
 
 
         KOKKOS_INLINE_FUNCTION
-        void ab_in_arg_pair(FloatPrecision dr2, FloatPrecision &fac, FloatPrecision &uPot)
+        void ab_in_arg_pair(FloatPrecision r, FloatPrecision &fac, FloatPrecision &uPot)
         {
-            const FloatPrecision r = Kokkos::sqrt(dr2);
-            const FloatPrecision inv_dr = 1.f / r;
-            const FloatPrecision inv_dr2 = inv_dr * inv_dr;
+            const FloatPrecision dr2 = r * r;
+            const FloatPrecision inv_dr = Kokkos::rcp(r);
             FloatPrecision outerSum = 0.f;
             const FloatPrecision br = b * r;
             FloatPrecision innerSum = 1.f;
             FloatPrecision brbrpow2nplus1 = br * (br * br * br * br * br * br);
+            const FloatPrecision inv_dr2 = inv_dr * inv_dr;
             FloatPrecision n2 = 6.f;
             FloatPrecision brkdivkfak = 1.f;
             FloatPrecision r2nplus2 = r * r * r * r * r * r * r * r;
@@ -265,7 +265,7 @@ namespace mdLib
             test += n2 * innerSum;
             test *= e_br;
             test = n2 - test;
-            test *= (C_2n[0]) /r2nplus2;
+            test *= (C_2n[0]) / r2nplus2;
 
             outerSum += test;
 
