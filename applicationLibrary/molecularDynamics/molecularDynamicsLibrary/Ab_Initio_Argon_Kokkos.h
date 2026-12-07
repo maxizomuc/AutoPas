@@ -259,7 +259,7 @@ namespace mdLib
             for (int k = 1 ; k <= 6 ; k++)
             {
                 brkdivkfak *= br;
-                brkdivkfak *= Kokkos::rcpf(k);
+                brkdivkfak *= Kokkos::rcp(k);
                 innerSum +=  brkdivkfak;
             }
             test = brbrpow2nplus1 * Fak[(n2)];
@@ -279,7 +279,7 @@ namespace mdLib
                 for (int k = ((2 * (n - 1)) + 1) ; k <= 2 * n ; k++)
                 {
                     brkdivkfak *= br;
-                    brkdivkfak *= Kokkos::rcpf(k);
+                    brkdivkfak *= Kokkos::rcp(k);
                     innerSum +=  brkdivkfak;
                 }
                 test = brbrpow2nplus1 * Fak[(n2)];
