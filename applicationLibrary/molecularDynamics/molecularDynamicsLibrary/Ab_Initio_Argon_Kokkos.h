@@ -265,7 +265,8 @@ namespace mdLib
             test += n2 * innerSum;
             test *= e_br;
             test = n2 - test;
-            test *= (C_2n[0]) / r2nplus2;
+            test *= (C_2n[0]);
+            test *= Kokkos::rcp(r2nplus2);
 
             outerSum += test;
 
@@ -283,7 +284,8 @@ namespace mdLib
                 test += n2 * innerSum;
                 test *= e_br;
                 test = n2 - test;
-                test *= (C_2n[(n - 3)]) /r2nplus2;
+                test *= (C_2n[(n - 3)]);
+                test *= Kokkos::rcp(r2nplus2);
 
                 outerSum += test;
             }
