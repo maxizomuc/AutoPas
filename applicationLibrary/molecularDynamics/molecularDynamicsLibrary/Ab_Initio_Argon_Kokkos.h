@@ -258,7 +258,8 @@ namespace mdLib
             const FloatPrecision e_br = Kokkos::exp(-br);
             for (int k = 1 ; k <= 6 ; k++)
             {
-                brkdivkfak *= br / k;
+                brkdivkfak *= br;
+                brkdivkfak *= Kokkos::rcpf(k);
                 innerSum +=  brkdivkfak;
             }
             test = brbrpow2nplus1 * Fak[(n2)];
@@ -277,7 +278,8 @@ namespace mdLib
                 brbrpow2nplus1 *= br * br;
                 for (int k = ((2 * (n - 1)) + 1) ; k <= 2 * n ; k++)
                 {
-                    brkdivkfak *= br / k;
+                    brkdivkfak *= br;
+                    brkdivkfak *= Kokkos::rcpf(k);
                     innerSum +=  brkdivkfak;
                 }
                 test = brbrpow2nplus1 * Fak[(n2)];
