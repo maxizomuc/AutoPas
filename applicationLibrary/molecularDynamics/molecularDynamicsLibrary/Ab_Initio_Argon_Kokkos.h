@@ -221,21 +221,21 @@ namespace mdLib
         static constexpr Kokkos::Array<FloatPrecision, 17> Fak = {
             1.f, //0!
             1.f, //1!
-            2.f, //2!
-            6.f, //3!
-            24.f, //4!
-            120.f, //5!
-            720.f, //6!
-            5040.f, //7!
-            40320.f, //8!
-            362880.f, //9!
-            3628800.f, //10!
-            39916800.f, //11!
-            479001600.f, //12!
-            6227020800.f, //13!
-            87178291200.f, //14!
-            1307674368000.f, //15!
-            20922789888000.f, //16!
+            1.f / (2.f), //2!
+            1.f / (6.f), //3!
+            1.f / (24.f), //4!
+            1.f / (120.f), //5!
+            1.f / (720.f), //6!
+            1.f / (5040.f), //7!
+            1.f / (40320.f), //8!
+            1.f / (362880.f), //9!
+            1.f / (3628800.f), //10!
+            1.f / (39916800.f), //11!
+            1.f / (479001600.f), //12!
+            1.f / (6227020800.f), //13!
+            1.f / (87178291200.f), //14!
+            1.f / (1307674368000.f), //15!
+            1.f / (20922789888000.f), //16!
         };
 
 
@@ -245,11 +245,11 @@ namespace mdLib
         {
             const FloatPrecision dr2 = r * r;
             const FloatPrecision inv_dr = Kokkos::rcp(r);
+            const FloatPrecision inv_dr2 = inv_dr * inv_dr;
             FloatPrecision outerSum = 0.f;
             const FloatPrecision br = b * r;
             FloatPrecision innerSum = 1.f;
             FloatPrecision brbrpow2nplus1 = br * (br * br * br * br * br * br);
-            const FloatPrecision inv_dr2 = inv_dr * inv_dr;
             FloatPrecision n2 = 6.f;
             FloatPrecision brkdivkfak = 1.f;
             FloatPrecision r2nplus2 = r * r * r * r * r * r * r * r;
@@ -261,7 +261,7 @@ namespace mdLib
                 brkdivkfak *= br / k;
                 innerSum +=  brkdivkfak;
             }
-            test = brbrpow2nplus1 /Fak[(n2)];
+            test = brbrpow2nplus1 * Fak[(n2)];
             test += n2 * innerSum;
             test *= e_br;
             test = n2 - test;
@@ -279,7 +279,7 @@ namespace mdLib
                     brkdivkfak *= br / k;
                     innerSum +=  brkdivkfak;
                 }
-                test = brbrpow2nplus1 /Fak[(n2)];
+                test = brbrpow2nplus1 * Fak[(n2)];
                 test += n2 * innerSum;
                 test *= e_br;
                 test = n2 - test;
