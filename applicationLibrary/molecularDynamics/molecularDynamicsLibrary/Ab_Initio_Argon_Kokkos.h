@@ -238,6 +238,11 @@ namespace mdLib
             1.f / (20922789888000.f), //16!
         };
 
+        static constexpr FloatPrecision inv3 = 1.f / 3.f;
+        static constexpr FloatPrecision inv6 = 1.f / 6.f;
+        static constexpr FloatPrecision inv9 = 1.f / 9.f;
+
+
 
 
         KOKKOS_INLINE_FUNCTION
@@ -250,7 +255,7 @@ namespace mdLib
             const FloatPrecision br = b * r;
             FloatPrecision innerSum = 1.f;
             FloatPrecision brbrpow2nplus1 = br * (br * br * br * br * br * br);
-            FloatPrecision n2 = 6.f;
+
             FloatPrecision brkdivkfak = 1.f;
             FloatPrecision r2nplus2 = r * r * r * r * r * r * r * r;
 
@@ -261,14 +266,16 @@ namespace mdLib
             innerSum +=  brkdivkfak;
             brkdivkfak *= br * 1.f / 2.f;
             innerSum +=  brkdivkfak;
-            brkdivkfak *= br * 1.f / 3.f;
+            brkdivkfak *= br * inv3;
             innerSum +=  brkdivkfak;
             brkdivkfak *= br * 1.f / 4.f;
             innerSum +=  brkdivkfak;
             brkdivkfak *= br * 1.f / 5.f;
             innerSum +=  brkdivkfak;
-            brkdivkfak *= br * 1.f / 6.f;
+            brkdivkfak *= br * inv6;
             innerSum +=  brkdivkfak;
+
+            FloatPrecision n2 = 6.f;
 
             test = brbrpow2nplus1 * Fak[(n2)];
             test = test + n2 * innerSum;
