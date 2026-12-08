@@ -256,11 +256,20 @@ namespace mdLib
 
             FloatPrecision test = 0.f;
             const FloatPrecision e_br = Kokkos::exp(-br);
-            for (int k = 1 ; k <= 6 ; k++)
-            {
-                brkdivkfak *= br * 1.f / static_cast<float>(k);
-                innerSum +=  brkdivkfak;
-            }
+
+            brkdivkfak *= br * 1.f;
+            innerSum +=  brkdivkfak;
+            brkdivkfak *= br * 1.f / 2.f;
+            innerSum +=  brkdivkfak;
+            brkdivkfak *= br * 1.f / 3.f;
+            innerSum +=  brkdivkfak;
+            brkdivkfak *= br * 1.f / 4.f;
+            innerSum +=  brkdivkfak;
+            brkdivkfak *= br * 1.f / 5.f;
+            innerSum +=  brkdivkfak;
+            brkdivkfak *= br * 1.f / 6.f;
+            innerSum +=  brkdivkfak;
+
             test = brbrpow2nplus1 * Fak[(n2)];
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
