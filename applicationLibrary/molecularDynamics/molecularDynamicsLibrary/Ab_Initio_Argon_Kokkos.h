@@ -264,13 +264,13 @@ namespace mdLib
 
             brkdivkfak *= br * 1.f;
             innerSum +=  brkdivkfak;
-            brkdivkfak *= br * 1.f / 2.f;
+            brkdivkfak *= br * 0.5f;
             innerSum +=  brkdivkfak;
             brkdivkfak *= br * inv3;
             innerSum +=  brkdivkfak;
-            brkdivkfak *= br * 1.f / 4.f;
+            brkdivkfak *= br * 0.25f;
             innerSum +=  brkdivkfak;
-            brkdivkfak *= br * 1.f / 5.f;
+            brkdivkfak *= br * 0.2f;
             innerSum +=  brkdivkfak;
             brkdivkfak *= br * inv6;
             innerSum +=  brkdivkfak;
