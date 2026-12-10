@@ -240,7 +240,14 @@ namespace mdLib
 
         static constexpr FloatPrecision inv3 = 1.f / 3.f;
         static constexpr FloatPrecision inv6 = 1.f / 6.f;
+        static constexpr FloatPrecision inv7 = 1.f / 7.f;
         static constexpr FloatPrecision inv9 = 1.f / 9.f;
+        static constexpr FloatPrecision inv11 = 1.f / 11.f;
+        static constexpr FloatPrecision inv12 = 1.f / 12.f;
+        static constexpr FloatPrecision inv13 = 1.f / 13.f;
+        static constexpr FloatPrecision inv14 = 1.f / 14.f;
+        static constexpr FloatPrecision inv15 = 1.f / 15.f;
+        static constexpr FloatPrecision inv16 = 1.f / 16.f;
 
 
 
@@ -277,7 +284,7 @@ namespace mdLib
 
             FloatPrecision n2 = 6.f;
 
-            test = brbrpow2nplus1 * Fak[(n2)];
+            test = brbrpow2nplus1 * Fak[6];
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
             test *= (C_2n[0]);
@@ -285,24 +292,90 @@ namespace mdLib
 
             outerSum += test;
 
-            for (int n = 4; n <= 8; n++)
-            {
-                r2nplus2 *= r * r;
-                n2 = 2 * n;
-                brbrpow2nplus1 *= br * br;
-                for (int k = ((2 * (n - 1)) + 1) ; k <= 2 * n ; k++)
-                {
-                    brkdivkfak *= br * Kokkos::rcp(static_cast<float>(k));
-                    innerSum +=  brkdivkfak;
-                }
-                test = brbrpow2nplus1 * Fak[(n2)];
-                test = test + n2 * innerSum;
-                test = n2 - test * e_br;
-                test *= (C_2n[(n - 3)]);
-                test *= Kokkos::rcp(r2nplus2);
+            //outer 4 and inner 7 - 8
+            brkdivkfak *= br * inv7;
+            innerSum +=  brkdivkfak;
 
-                outerSum += test;
-            }
+            brkdivkfak *= br * 0.125f;
+            innerSum +=  brkdivkfak;
+
+            n2 = 8.f;
+
+            test = brbrpow2nplus1 * Fak[8];
+            test = test + n2 * innerSum;
+            test = n2 - test * e_br;
+            test *= (C_2n[1]);
+            test *= Kokkos::rcp(r2nplus2);
+
+            outerSum += test;
+
+            //outer 5 and inner 9 - 10
+            brkdivkfak *= br * inv9;
+            innerSum +=  brkdivkfak;
+
+            brkdivkfak *= br * 0.1f;
+            innerSum +=  brkdivkfak;
+
+            n2 = 10.f;
+
+            test = brbrpow2nplus1 * Fak[10];
+            test = test + n2 * innerSum;
+            test = n2 - test * e_br;
+            test *= (C_2n[2]);
+            test *= Kokkos::rcp(r2nplus2);
+
+            outerSum += test;
+
+            //outer 6 and inner 11 - 12
+            brkdivkfak *= br * inv11;
+            innerSum +=  brkdivkfak;
+
+            brkdivkfak *= br * inv12;
+            innerSum +=  brkdivkfak;
+
+            n2 = 12.f;
+
+            test = brbrpow2nplus1 * Fak[12];
+            test = test + n2 * innerSum;
+            test = n2 - test * e_br;
+            test *= (C_2n[3]);
+            test *= Kokkos::rcp(r2nplus2);
+
+            outerSum += test;
+
+            //outer 7 and inner 13 - 14
+            brkdivkfak *= br * inv13;
+            innerSum +=  brkdivkfak;
+
+            brkdivkfak *= br * inv14;
+            innerSum +=  brkdivkfak;
+
+            n2 = 14.f;
+
+            test = brbrpow2nplus1 * Fak[14];
+            test = test + n2 * innerSum;
+            test = n2 - test * e_br;
+            test *= (C_2n[4]);
+            test *= Kokkos::rcp(r2nplus2);
+
+            outerSum += test;
+
+            //outer 8 and inner 15 - 16
+            brkdivkfak *= br * inv15;
+            innerSum +=  brkdivkfak;
+
+            brkdivkfak *= br * inv16;
+            innerSum +=  brkdivkfak;
+
+            n2 = 16.f;
+
+            test = brbrpow2nplus1 * Fak[16];
+            test = test + n2 * innerSum;
+            test = n2 - test * e_br;
+            test *= (C_2n[5]);
+            test *= Kokkos::rcp(r2nplus2);
+
+            outerSum += test;
 
             //reusing inner sum for final calculations with A*exp()
             const FloatPrecision Aexpa = A * Kokkos::exp( ((a1 * r) + (a2 * dr2) + (a_1 * inv_dr) + (a_2 * inv_dr2)) );
