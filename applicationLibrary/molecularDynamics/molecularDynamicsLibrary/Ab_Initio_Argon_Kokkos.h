@@ -264,7 +264,7 @@ namespace mdLib
             FloatPrecision brbrpow2nplus1 = br * (br * br * br * br * br * br);
 
             FloatPrecision brkdivkfak = 1.f;
-            FloatPrecision r2nplus2 = r * r * r * r * r * r * r * r;
+            FloatPrecision r2nplus2 = inv_dr2 * inv_dr2 * inv_dr2 * inv_dr2;
 
             FloatPrecision test = 0.f;
             const FloatPrecision e_br = Kokkos::exp(-br);
@@ -288,12 +288,12 @@ namespace mdLib
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
             test *= (C_2n[0]);
-            test *= Kokkos::rcp(r2nplus2);
+            test *= (r2nplus2);
 
             outerSum += test;
 
             //outer 4 and inner 7 - 8
-            r2nplus2 *= r * r;
+            r2nplus2 *= inv_dr2;
             brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv7;
             innerSum +=  brkdivkfak;
@@ -307,12 +307,12 @@ namespace mdLib
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
             test *= (C_2n[1]);
-            test *= Kokkos::rcp(r2nplus2);
+            test *= (r2nplus2);
 
             outerSum += test;
 
             //outer 5 and inner 9 - 10
-            r2nplus2 *= r * r;
+            r2nplus2 *= inv_dr2;
             brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv9;
             innerSum +=  brkdivkfak;
@@ -326,12 +326,12 @@ namespace mdLib
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
             test *= (C_2n[2]);
-            test *= Kokkos::rcp(r2nplus2);
+            test *= (r2nplus2);
 
             outerSum += test;
 
             //outer 6 and inner 11 - 12
-            r2nplus2 *= r * r;
+            r2nplus2 *= inv_dr2;
             brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv11;
             innerSum +=  brkdivkfak;
@@ -345,12 +345,12 @@ namespace mdLib
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
             test *= (C_2n[3]);
-            test *= Kokkos::rcp(r2nplus2);
+            test *= (r2nplus2);
 
             outerSum += test;
 
             //outer 7 and inner 13 - 14
-            r2nplus2 *= r * r;
+            r2nplus2 *= inv_dr2;
             brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv13;
             innerSum +=  brkdivkfak;
@@ -364,12 +364,12 @@ namespace mdLib
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
             test *= (C_2n[4]);
-            test *= Kokkos::rcp(r2nplus2);
+            test *= (r2nplus2);
 
             outerSum += test;
 
             //outer 8 and inner 15 - 16
-            r2nplus2 *= r * r;
+            r2nplus2 *= inv_dr2;
             brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv15;
             innerSum +=  brkdivkfak;
@@ -383,7 +383,7 @@ namespace mdLib
             test = test + n2 * innerSum;
             test = n2 - test * e_br;
             test *= (C_2n[5]);
-            test *= Kokkos::rcp(r2nplus2);
+            test *= (r2nplus2);
 
             outerSum += test;
 
