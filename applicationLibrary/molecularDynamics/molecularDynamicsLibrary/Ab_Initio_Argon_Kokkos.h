@@ -293,6 +293,8 @@ namespace mdLib
             outerSum += test;
 
             //outer 4 and inner 7 - 8
+            r2nplus2 *= r * r;
+            brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv7;
             innerSum +=  brkdivkfak;
 
@@ -310,6 +312,8 @@ namespace mdLib
             outerSum += test;
 
             //outer 5 and inner 9 - 10
+            r2nplus2 *= r * r;
+            brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv9;
             innerSum +=  brkdivkfak;
 
@@ -327,6 +331,8 @@ namespace mdLib
             outerSum += test;
 
             //outer 6 and inner 11 - 12
+            r2nplus2 *= r * r;
+            brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv11;
             innerSum +=  brkdivkfak;
 
@@ -344,6 +350,8 @@ namespace mdLib
             outerSum += test;
 
             //outer 7 and inner 13 - 14
+            r2nplus2 *= r * r;
+            brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv13;
             innerSum +=  brkdivkfak;
 
@@ -361,6 +369,8 @@ namespace mdLib
             outerSum += test;
 
             //outer 8 and inner 15 - 16
+            r2nplus2 *= r * r;
+            brbrpow2nplus1 *= br * br;
             brkdivkfak *= br * inv15;
             innerSum +=  brkdivkfak;
 
